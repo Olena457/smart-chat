@@ -1,4 +1,4 @@
-import {  Typography, Button, Paper } from "@mui/material";
+import { Typography, Button, Paper } from "@mui/material";
 
 type Props = {
   message?: string;
@@ -6,7 +6,7 @@ type Props = {
 };
 
 export const ErrorSmart = ({
-  message = "Smart Chat ran into a hiccup. Let’s try again!",
+  message = "Smart Chat ran into a hiccup. Let's try again!",
   onRetry,
 }: Props) => (
   <Paper

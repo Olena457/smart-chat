@@ -1,4 +1,3 @@
-// src/components/AiThinking.tsx
 import { Box, Typography, useTheme, useMediaQuery } from "@mui/material";
 import { GridLoader } from "react-spinners";
 
@@ -6,7 +5,7 @@ type Props = {
   message?: string;
 };
 
-export const AiThinking = ({ message = "ШІ обробляє запит…" }: Props) => {
+export const Loader = ({ message = "AI prosses the request…" }: Props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 

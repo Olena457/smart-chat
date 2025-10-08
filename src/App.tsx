@@ -21,7 +21,7 @@ export default function App() {
     // query Mistral API
     setMessages((prev) => [
       ...prev,
-      { sender: "ai", content: "Відповідь ШІ..." },
+      { sender: "ai", content: "Answer AI..." },
     ]);
   };
 
