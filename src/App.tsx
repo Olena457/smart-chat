@@ -3,6 +3,7 @@ import './App.css'
 
 import { Container } from "@mui/material";
 import { useState } from "react";
+import { WelcomeAnimation } from "./components/WelcomAnimation/WelcomeAnimation";
 import { Header } from "./components/Header/Header";
 import { ChatWindow } from "./components/ChatWindow/ChatWindow";
 import { InputArea } from "./components/InputArea/InputArea";
@@ -29,6 +30,7 @@ export default function App() {
     <CustomThemeProvider>
       <Header />
       <Container maxWidth="sm">
+        <WelcomeAnimation />
         <ChatWindow messages={messages} />
         <InputArea onSend={handleSend} />
       </Container>

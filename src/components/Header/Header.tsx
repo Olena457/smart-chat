@@ -1,33 +1,22 @@
-// import { AppBar, Toolbar, Typography } from "@mui/material";
-// import { ToggleButton } from "../ToggleButton/ToggleButton";
-// import { useThemeToggle } from "../../context/ThemeContext";
 
-// export const Header = () => {
-//   const toggleTheme = useThemeToggle();
-
-
-//   return (
-//     <AppBar position="static">
-//       <Toolbar>
-//         <Typography variant="h6" sx={{ flexGrow: 1 }}>
-//           AI Smart Chat
-//         </Typography>
-//         <ToggleButton color="inherit" onClick={toggleTheme}>
-         
-//         </ToggleButton>
-//       </Toolbar>
-//     </AppBar>
-//   );
-// };
 import { AppBar, Toolbar, Typography } from "@mui/material";
-
+import { useTheme } from "@mui/material/styles";
 import logoSvg from "../../assets/smart.svg";
-
 import { ToggleButton } from "../ToggleButton/ToggleButton";
 
 export const Header = () => {
+  const theme = useTheme();
+
+  const headerBg = theme.headerFooterBg;
+
   return (
-    <AppBar position="static">
+    <AppBar
+      position="static"
+      sx={{
+        backgroundColor: headerBg,
+        boxShadow: "none",
+      }}
+    >
       <Toolbar>
         <span
           style={{
@@ -47,7 +36,7 @@ export const Header = () => {
         </span>
 
         <Typography variant="h6" sx={{ flexGrow: 1 }}>
-         Smart Chat
+          Smart Chat
         </Typography>
 
         <ToggleButton />

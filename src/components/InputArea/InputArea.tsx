@@ -22,6 +22,7 @@ export const InputArea = ({ onSend }: Props) => {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Enter a query..."
+       
       />
       <Button variant="contained" onClick={handleSend} sx={{ ml: 1 }}>
         Send
