@@ -23,7 +23,9 @@ export const Loader = ({ message = "AI prosses the request…" }: Props) => {
       }}
     >
       <GridLoader
-        color={theme.palette.mode === "dark" ? "#FFD700" : "#3eb1aeff"}
+        color={
+          theme.palette.mode === "dark" ? "#6a4482ff" : "rgba(144, 97, 168, 1)"
+        }
         size={isMobile ? 10 : 15}
         margin={2}
         loading={true}

@@ -1,5 +1,4 @@
-
-import './App.css'
+import "./App.css";
 
 import { Container } from "@mui/material";
 import { useState } from "react";
@@ -14,16 +13,62 @@ type Message = {
   content: string;
 };
 
+const MISTRAL_PROXY_URL = "/.netlify/functions/mistral-proxy";
+
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSend = (text: string) => {
-    setMessages([...messages, { sender: "user", content: text }]);
-    // query Mistral API
-    setMessages((prev) => [
-      ...prev,
-      { sender: "ai", content: "Answer AI..." },
-    ]);
+  const handleSend = async (text: string) => {
+    const userMessage: Message = { sender: "user", content: text };
+    const loadingMessage: Message = { sender: "ai", content: "..." };
+
+    setMessages((prev) => [...prev, userMessage, loadingMessage]);
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(MISTRAL_PROXY_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ userPrompt: text }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const modelResponse =
+        data.response || "Sorry, I couldn't get a response.";
+
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        const lastIndex = newMessages.length - 1;
+        if (
+          newMessages[lastIndex].sender === "ai" &&
+          newMessages[lastIndex].content === "..."
+        ) {
+          newMessages[lastIndex].content = modelResponse;
+        } else {
+          newMessages.push({ sender: "ai", content: modelResponse });
+        }
+        return newMessages;
+      });
+    } catch (error) {
+      console.error("Mistral Chat Error:", error);
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        newMessages.push({
+          sender: "ai",
+          content: "Error: Failed to fetch response (API/Network Issue).",
+        });
+        return newMessages;
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -31,8 +76,8 @@ export default function App() {
       <Header />
       <Container maxWidth="sm">
         <WelcomeAnimation />
-        <ChatWindow messages={messages} />
-        <InputArea onSend={handleSend} />
+        <ChatWindow messages={messages} isLoading={isLoading} />
+        <InputArea onSend={handleSend} disabled={isLoading} />
       </Container>
     </CustomThemeProvider>
   );

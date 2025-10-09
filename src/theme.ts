@@ -8,7 +8,7 @@ export const getAppTheme = (mode: "light" | "dark") =>
         main: mode === "light" ? "rgba(144, 97, 168, 1)" : "#59396dff",
       },
       secondary: {
-        main: mode === "light" ? "#d99312ff" : "#196072ff",
+        main: mode === "light" ? "#b26edcff" : "#196072ff",
       },
 
       ...(mode === "dark" && {
