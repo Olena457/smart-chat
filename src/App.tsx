@@ -74,7 +74,7 @@ export default function App() {
   return (
     <CustomThemeProvider>
       <Header />
-      <Container maxWidth="sm">
+      <Container maxWidth="md">
         <WelcomeAnimation />
         <ChatWindow messages={messages} isLoading={isLoading} />
         <InputArea onSend={handleSend} disabled={isLoading} />
