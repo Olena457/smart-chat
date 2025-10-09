@@ -1,4 +1,4 @@
-import { MistralClient } from "@mistralai/mistralai";
+import { Mistral } from "@mistralai/mistralai";
 
 const apiKey = process.env.MISTRAL_API_KEY;
 
@@ -6,7 +6,7 @@ if (!apiKey) {
   console.error("MISTRAL_API_KEY is not set in Netlify environment variables.");
 }
 
-const client = new MistralClient(apiKey);
+const client = new Mistral({ apiKey: apiKey });
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -28,8 +28,8 @@ exports.handler = async (event) => {
       };
     }
 
-    const response = await client.chat({
-      model: "mistral-small",
+    const response = await client.chat.complete({
+      model: "mistral-tiny",
       messages: [{ role: "user", content: userPrompt }],
     });
 
@@ -44,7 +44,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({ response: modelResponse }),
     };
   } catch (error) {
-    console.error("Mistral API Error:", error);
+    console.error("Mistral API Error:", error.message);
     return {
       statusCode: 500,
       headers: { "Access-Control-Allow-Origin": "*" },
