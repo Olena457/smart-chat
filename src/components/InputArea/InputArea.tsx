@@ -34,15 +34,18 @@ export const InputArea = ({ onSend, onClear, disabled }: Props) => {
   const clearButtonStyles = {
     ml: 1,
     ...(theme.palette.mode === "dark" && {
-      borderColor: theme.palette.common.white, 
-      color: theme.palette.common.white, 
+      borderColor: theme.palette.common.white,
+      color: theme.palette.common.white,
       "&:hover": {
-        borderColor: theme.palette.grey[400], 
+        borderColor: theme.palette.grey[400],
       },
     }),
     ...(theme.palette.mode === "light" && {
-      borderColor: theme.palette.primary.main, 
-      color: theme.palette.primary.main, 
+      borderColor: theme.palette.primary.main,
+      color: theme.palette.primary.main,
+      "&:hover": {
+        borderColor: theme.palette.grey[300],
+      },
     }),
   };
 
