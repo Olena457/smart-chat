@@ -19,6 +19,9 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleClear = () => {
+    setMessages([]);
+  };
   const handleSend = async (text: string) => {
     const userMessage: Message = { sender: "user", content: text };
     const loadingMessage: Message = { sender: "ai", content: "..." };
@@ -77,7 +80,11 @@ export default function App() {
       <Container maxWidth="md">
         <WelcomeAnimation />
         <ChatWindow messages={messages} isLoading={isLoading} />
-        <InputArea onSend={handleSend} disabled={isLoading} />
+        <InputArea
+          onSend={handleSend}
+          disabled={isLoading}
+          onClear={handleClear}
+        />
       </Container>
     </CustomThemeProvider>
   );

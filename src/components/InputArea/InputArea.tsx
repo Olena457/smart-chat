@@ -5,10 +5,11 @@ import React from "react";
 
 type Props = {
   onSend: (text: string) => void;
+  onClear: () => void;
   disabled: boolean;
 };
 
-export const InputArea = ({ onSend, disabled }: Props) => {
+export const InputArea = ({ onSend, onClear, disabled }: Props) => {
   const [text, setText] = useState("");
 
   const handleSend = () => {
@@ -18,6 +19,10 @@ export const InputArea = ({ onSend, disabled }: Props) => {
     }
   };
 
+  const handleClear = () => {
+    onClear();
+    setText("");
+  };
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && !disabled) {
       handleSend();
@@ -35,6 +40,15 @@ export const InputArea = ({ onSend, disabled }: Props) => {
         placeholder={disabled ? "Waiting for response..." : "Enter a query..."}
         disabled={disabled}
       />
+      <Button
+        variant="outlined"
+        onClick={handleClear}
+        sx={{ ml: 1 }}
+        disabled={disabled}
+      >
+        Clear
+      </Button>
+
       <Button
         variant="contained"
         onClick={handleSend}
