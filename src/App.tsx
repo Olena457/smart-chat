@@ -1,12 +1,12 @@
-import "./App.css";
 
-import { Container } from "@mui/material";
 import { useState } from "react";
+import { Container } from "@mui/material";
+import { CustomThemeProvider } from "./context/CustomThemeProvider";
 import { WelcomeAnimation } from "./components/WelcomAnimation/WelcomeAnimation";
 import { Header } from "./components/Header/Header";
 import { ChatWindow } from "./components/ChatWindow/ChatWindow";
 import { InputArea } from "./components/InputArea/InputArea";
-import { CustomThemeProvider } from "./context/CustomThemeProvider";
+import "./App.css";
 
 type Message = {
   sender: "user" | "ai";
