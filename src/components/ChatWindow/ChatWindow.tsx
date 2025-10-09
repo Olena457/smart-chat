@@ -13,7 +13,7 @@ type Props = {
 };
 
 export const ChatWindow = ({ messages, isLoading }: Props) => (
-  <Box sx={{ height: "60vh", overflowY: "auto", p: 2 }}>
+  <Box sx={{ height: "60vh", overflowY: "auto", p: 2, mx: 'auto'}}>
     {messages.map((msg, i) => (
       <MessageComponent key={i} sender={msg.sender} content={msg.content} />
     ))}
