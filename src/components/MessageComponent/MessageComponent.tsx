@@ -48,7 +48,7 @@
 //     </Box>
 //   );
 // };
-import React from "react"; 
+import React from "react";
 import { Box, Typography, Paper, useTheme } from "@mui/material";
 
 type Props = {
@@ -131,7 +131,7 @@ export const MessageComponent = ({ sender, content }: Props) => {
       <Paper
         elevation={2}
         sx={{
-          p: 2.5, 
+          p: 2.5,
           maxWidth: "70%",
           backgroundColor:
             sender === "user"
