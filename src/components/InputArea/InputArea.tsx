@@ -1,5 +1,5 @@
 
-import { Box, TextField, Button } from "@mui/material";
+import { Box, TextField, Button,useTheme } from "@mui/material";
 import { useState } from "react";
 import React from "react"; 
 
@@ -11,6 +11,7 @@ type Props = {
 
 export const InputArea = ({ onSend, onClear, disabled }: Props) => {
   const [text, setText] = useState("");
+  const theme = useTheme();
 
   const handleSend = () => {
     if (text.trim() && !disabled) {
@@ -30,6 +31,21 @@ export const InputArea = ({ onSend, onClear, disabled }: Props) => {
     }
   };
 
+  const clearButtonStyles = {
+    ml: 1,
+    ...(theme.palette.mode === "dark" && {
+      borderColor: theme.palette.common.white, 
+      color: theme.palette.common.white, 
+      "&:hover": {
+        borderColor: theme.palette.grey[400], 
+      },
+    }),
+    ...(theme.palette.mode === "light" && {
+      borderColor: theme.palette.primary.main, 
+      color: theme.palette.primary.main, 
+    }),
+  };
+
   return (
     <Box sx={{ display: "flex", mt: 2 }}>
       <TextField
@@ -40,14 +56,6 @@ export const InputArea = ({ onSend, onClear, disabled }: Props) => {
         placeholder={disabled ? "Waiting for response..." : "Enter a query..."}
         disabled={disabled}
       />
-      <Button
-        variant="outlined"
-        onClick={handleClear}
-        sx={{ ml: 1 }}
-        disabled={disabled}
-      >
-        Clear
-      </Button>
 
       <Button
         variant="contained"
@@ -56,6 +64,15 @@ export const InputArea = ({ onSend, onClear, disabled }: Props) => {
         disabled={disabled}
       >
         {disabled ? "..." : "Send"}
+      </Button>
+
+      <Button
+        variant="outlined"
+        onClick={handleClear}
+        sx={clearButtonStyles}
+        disabled={disabled}
+      >
+        Clear
       </Button>
     </Box>
   );
